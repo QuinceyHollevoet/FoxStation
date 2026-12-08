@@ -1,0 +1,21 @@
+FOX Game Library - Third-party notices
+=====================================
+
+Qt 6
+----
+Qt 6 is used under the GNU Lesser General Public License v3 or GPLv2+,
+as applicable to the Qt components. See LICENSES/Qt-LGPL.txt and the
+included LGPL-3.0.txt and GPL-3.0.txt files.
+
+Qt source matching the Qt build used for a binary distribution must be obtained
+from the source archive URL in LICENSES/Qt-LGPL.txt. Qt shared libraries are
+deployed as separate DLLs/shared libraries so the Qt library can be replaced.
+
+SDL 3
+-----
+SDL 3 is statically linked and is distributed under the zlib license.
+Copyright notice and license: LICENSES/SDL3.txt
+Official project: https://www.libsdl.org/
+
+No third-party license notice included with this distribution overrides the
+copyright or license terms of the corresponding third-party software.

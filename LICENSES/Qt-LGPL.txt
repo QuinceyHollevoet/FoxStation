@@ -1,0 +1,22 @@
+Qt 6 LGPL compliance notice
+============================
+
+FOX Game Library uses Qt 6 through the dynamically loaded Qt shared libraries
+provided with the application.
+
+Copyright (C) The Qt Company Ltd. and other contributors.
+Qt 6 is available under the GNU Lesser General Public License, version 3
+(LGPLv3), or under the GNU General Public License, version 2.0 or later.
+
+The LGPLv3 and GPLv3 license texts are included in this directory.
+Qt source code, including source matching Qt 6.12.1, is available from:
+https://download.qt.io/official_releases/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+
+Qt documentation and licensing:
+https://doc.qt.io/qt-6/licensing.html
+https://www.qt.io/licensing/
+
+The Qt libraries are kept as separate shared libraries (DLLs on Windows) and
+are not statically linked into FOX Game Library. This preserves the ability
+for a recipient to replace the Qt libraries with a compatible LGPL-licensed
+Qt build.
