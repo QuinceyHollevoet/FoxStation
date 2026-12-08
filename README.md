@@ -1,4 +1,4 @@
-# FOX Game Library
+# FoxStation
 
 FOX Game Library is a desktop application for organizing a local game collection,
 viewing box art and game details, and launching games with a configured emulator.
