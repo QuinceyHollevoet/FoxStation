@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(FoxGameLibrary VERSION 1.0.0 LANGUAGES CXX)
+project(FoxStation VERSION 1.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -44,17 +44,17 @@ target_link_libraries(GameControllerSupport PUBLIC
 
 target_compile_definitions(GameControllerSupport PRIVATE SDL_MAIN_HANDLED)
 
-qt_add_executable(FoxGameLibrary
+qt_add_executable(FoxStation
     "src/main.cpp"
     "src/ui/mainWindow.h"
     "src/ui/mainWindow.cpp"
-    "src/ui/darkTheme.cpp"
-    "src/ui/lightTheme.cpp"
+    "src/ui/themes/darkTheme.cpp"
+    "src/ui/themes/lightTheme.cpp"
     "src/ui/themeManager.cpp"
     "src/ui/menubar.cpp"
     "src/ui/toolbar.cpp"
     "src/ui/settings.cpp"
-    "src/ui/gameProfile.cpp"
+    "src/ui/createGameProfile.cpp"
     "src/ui/createLibraryPage.cpp"
     "src/ui/createGameCard.cpp"
     "src/ui/toggleTheme.h"
@@ -62,13 +62,13 @@ qt_add_executable(FoxGameLibrary
     "src/ui/messageBox.h"
 )
 
-set_target_properties(FoxGameLibrary PROPERTIES
-    OUTPUT_NAME "FOX Game Library"
+set_target_properties(FoxStation PROPERTIES
+    OUTPUT_NAME "FOX Station"
     WIN32_EXECUTABLE TRUE
     MACOSX_BUNDLE TRUE
 )
 
-target_link_libraries(FoxGameLibrary PRIVATE 
+target_link_libraries(FoxStation PRIVATE 
     Qt6::Core 
     Qt6::Widgets 
     Qt6::Concurrent
@@ -76,10 +76,10 @@ target_link_libraries(FoxGameLibrary PRIVATE
     GameControllerSupport
 )
 
-add_custom_command(TARGET FoxGameLibrary POST_BUILD
+add_custom_command(TARGET FoxStation POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_CURRENT_SOURCE_DIR}/assets/app"
-        "$<TARGET_FILE_DIR:FoxGameLibrary>/assets/app"
+        "$<TARGET_FILE_DIR:FoxStation>/assets/app"
 )
 
 qt_add_executable(Uninstaller
@@ -118,7 +118,7 @@ target_link_libraries(Updater PRIVATE
 include(GNUInstallDirs)
 
 install(TARGETS
-    FoxGameLibrary
+    FoxStation
     Uninstaller
     Updater
     RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
@@ -130,12 +130,12 @@ install(FILES
     "LICENSES/GPL-3.0.txt"
     "LICENSES/Qt-LGPL.txt"
     "LICENSES/SDL3.txt"
-    DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/licenses/FoxGameLibrary"
+    DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/licenses/FoxStation"
 )
 
 if(APPLE)
     set(APP_ASSET_INSTALL_DIR
-        "${CMAKE_INSTALL_BINDIR}/FOX Game Library.app/Contents/MacOS/assets")
+        "${CMAKE_INSTALL_BINDIR}/FOX Station.app/Contents/MacOS/assets")
 else()
     set(APP_ASSET_INSTALL_DIR "${CMAKE_INSTALL_BINDIR}/assets")
 endif()
@@ -145,8 +145,8 @@ install(DIRECTORY "assets/app"
 )
 
 qt_generate_deploy_app_script(
-    TARGET FoxGameLibrary
-    OUTPUT_SCRIPT deploy_script_FoxGameLibrary
+    TARGET FoxStation
+    OUTPUT_SCRIPT deploy_script_FoxStation
     NO_UNSUPPORTED_PLATFORM_ERROR
 )
 qt_generate_deploy_app_script(
@@ -160,6 +160,6 @@ qt_generate_deploy_app_script(
     NO_UNSUPPORTED_PLATFORM_ERROR
 )
 
-install(SCRIPT "${deploy_script_FoxGameLibrary}")
+install(SCRIPT "${deploy_script_FoxStation}")
 install(SCRIPT "${deploy_script_Uninstaller}")
 install(SCRIPT "${deploy_script_Updater}")
